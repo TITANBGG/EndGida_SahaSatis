@@ -266,7 +266,7 @@
     if(file.size>5_000_000) throw Error('Dosya 5 MB sınırını aşıyor.');
     if(file.name.toLowerCase().endsWith('.xlsx')) {
       if(!window.ExcelJS) await new Promise((resolve,reject) => {
-        const script=document.createElement('script'); script.src='/exceljs.min.js'; script.onload=resolve; script.onerror=()=>reject(Error('Excel okuyucu yüklenemedi. CSV olarak dene.')); document.head.append(script);
+        const script=document.createElement('script'); script.src='./exceljs.min.js'; script.onload=resolve; script.onerror=()=>reject(Error('Excel okuyucu yüklenemedi. CSV olarak dene.')); document.head.append(script);
       });
       const book=new ExcelJS.Workbook(); await book.xlsx.load(await file.arrayBuffer());
       const sheet=book.worksheets[0]; if(!sheet)throw Error('Excel sayfası boş.');
