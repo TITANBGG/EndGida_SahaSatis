@@ -3,6 +3,7 @@
   "short_name": "GıdaSaha",
   "description": "Gaziantep mağazalarını bul, durak seç ve Google Haritalar'da yol tarifi aç.",
   "lang": "tr",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
