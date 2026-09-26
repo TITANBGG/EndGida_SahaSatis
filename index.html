@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103d34">
+  <meta name="description" content="Gaziantep market şubelerini ara ve Google Haritalar'da yol tarifi aç.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="EndGıdaSaha">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <title>EndGıdaSaha — Gaziantep mağazaları</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:#f4f5ef; color:#18342e; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-width:320px; }
+    button, input { font:inherit; }
+    .shell { max-width:1160px; padding:0 30px; margin:0 auto; }
+    header { background:#103d34; color:#fff; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; padding-top:22px; padding-bottom:22px; border-bottom:1px solid rgba(255,255,255,.14); }
+    .brand { display:flex; align-items:center; gap:12px; font-size:1.15rem; font-weight:800; letter-spacing:-.035em; }
+    .mark { display:grid; place-items:center; width:39px; height:39px; background:#c8ed60; color:#103d34; border-radius:12px; font-size:1.05rem; font-weight:900; letter-spacing:-.08em; }
+    .city { font-size:.875rem; font-weight:700; color:#d9ead5; border:1px solid rgba(255,255,255,.22); border-radius:40px; padding:9px 13px; }
+    .top-actions { display:flex; gap:10px; align-items:center; }
+    .install-button { min-height:42px; border:1px solid #c8ed60; background:#c8ed60; color:#103d34; border-radius:10px; padding:8px 12px; font-weight:800; cursor:pointer; }
+    .install-button:focus-visible { outline:3px solid white; outline-offset:2px; }
+    .install-help { margin:0 0 18px; border:1px solid #c6d9bb; background:#f1f7ea; color:#244b37; border-radius:12px; padding:12px 15px; font-size:.92rem; line-height:1.5; }
+    .install-help[hidden] { display:none; }
+    .intro { padding-top:43px; padding-bottom:48px; display:flex; justify-content:space-between; align-items:end; gap:24px; }
+    .eyebrow { margin:0 0 12px; color:#c8ed60; text-transform:uppercase; font-size:.82rem; font-weight:800; letter-spacing:.12em; }
+    h1 { margin:0; max-width:730px; font-size:clamp(2rem,5vw,3.55rem); letter-spacing:-.055em; line-height:1.1; }
+    .intro p:last-child { color:#d1e1d9; margin:15px 0 0; font-size:1rem; line-height:1.55; }
+    .badge { flex:0 0 auto; display:flex; align-items:baseline; gap:8px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16); border-radius:16px; padding:15px 20px; color:#e3efea; font-size:.9rem; }
+    .badge strong { color:#d4f37e; font-size:1.55rem; }
+    main { padding-top:31px; padding-bottom:45px; }
+    .toolbar { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:22px; }
+    .toolbar h2 { margin:0 0 5px; font-size:1.34rem; letter-spacing:-.035em; }
+    .toolbar p { margin:0; color:#667c71; font-size:.9rem; }
+    .search { position:relative; flex:0 1 390px; }
+    .search svg { position:absolute; top:50%; left:16px; transform:translateY(-50%); color:#657d71; pointer-events:none; }
+    .search input { width:100%; height:52px; border:1px solid #d9e3d7; background:#fff; border-radius:13px; color:#18342e; outline:none; padding:0 16px 0 48px; font-size:1rem; box-shadow:0 3px 12px rgba(25,65,48,.035); }
+    .search input:focus { border-color:#4c8c68; box-shadow:0 0 0 3px rgba(76,140,104,.16); }
+    .search input::placeholder { color:#718579; }
+    .filters { display:flex; gap:8px; overflow-x:auto; padding:0 0 17px; margin-bottom:3px; scrollbar-width:thin; }
+    .planner { display:grid; grid-template-columns:1fr auto; gap:18px; align-items:center; margin:0 0 25px; padding:20px; border:1px solid #d6e3d4; border-radius:18px; background:#eaf2e3; }
+    .planner h2 { margin:0 0 6px; font-size:1.24rem; }
+    .planner p { margin:0; color:#506a58; line-height:1.48; font-size:.9rem; }
+    .planner-actions { display:flex; gap:9px; flex-wrap:wrap; }
+    .action { border:1px solid #a8c2a4; border-radius:10px; background:white; padding:10px 13px; min-height:44px; color:#173d32; cursor:pointer; font-weight:750; }
+    .action.primary { background:#103d34; color:white; border-color:#103d34; }
+    .action:focus-visible { outline:3px solid #4b8964; outline-offset:2px; }
+    .origin-status { margin:9px 0 0!important; font-weight:700; }
+    .hint { color:#667b6d; font-size:.85rem; line-height:1.5; margin:0 0 16px; }
+    .hint[hidden] { display:none; }
+    .filter { white-space:nowrap; border:1px solid #d9e3d7; color:#36584a; background:white; padding:9px 13px; border-radius:999px; font-weight:700; font-size:.88rem; cursor:pointer; min-height:42px; }
+    .filter[aria-pressed="true"] { border-color:#103d34; background:#103d34; color:#fff; }
+    .filter:focus-visible { outline:3px solid #6d9d74; outline-offset:2px; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .card { display:flex; align-items:flex-start; flex-wrap:wrap; gap:15px; padding:21px; min-width:0; background:white; border:1px solid #e1e8dc; border-radius:18px; box-shadow:0 5px 17px rgba(16,61,52,.045); }
+    .pin { width:42px; height:42px; flex:0 0 42px; border-radius:13px; display:grid; place-items:center; background:#edf4e3; color:#235c42; }
+    .info { min-width:0; flex:1; }
+    .label { color:#668174; font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin:0 0 3px; }
+    .name { font-weight:800; font-size:1.14rem; letter-spacing:-.025em; margin:0; }
+    .address { margin:7px 0 0; font-size:.9rem; line-height:1.5; color:#65796e; overflow-wrap:anywhere; }
+    .match { margin:8px 0 0; font-size:.82rem; color:#668174; }
+    .card-actions { display:flex; flex-wrap:wrap; width:100%; gap:8px; align-items:center; padding-top:4px; }
+    .card-actions .route { margin:0; }
+    .card-actions .action { font-size:.86rem; min-height:42px; padding:9px 11px; }
+    .distance { color:#365e48; font-weight:750; font-size:.85rem; }
+    .itinerary { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:min(1100px,calc(100% - 24px)); z-index:3; background:#103d34; color:white; border-radius:16px 16px 0 0; padding:15px 20px; display:none; box-shadow:0 -8px 30px rgba(16,61,52,.2); }
+    .itinerary.visible { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .itinerary p { margin:3px 0 0; color:#d8e8dc; font-size:.82rem; }
+    .itinerary .action { white-space:nowrap; background:#c8ed60; color:#103d34; border-color:#c8ed60; }
+    .route { flex:0 0 auto; display:inline-flex; justify-content:center; align-items:center; gap:8px; margin-top:2px; padding:11px 13px; color:#103d34; background:#c8ed60; text-decoration:none; font-size:.88rem; font-weight:800; border-radius:10px; min-height:42px; transition:background .15s,transform .15s; }
+    .route:hover { background:#b9e74a; transform:translateY(-1px); }
+    .route:focus-visible { outline:3px solid #257459; outline-offset:3px; }
+    .route svg { flex:0 0 auto; }
+    .empty { grid-column:1/-1; padding:38px 20px; text-align:center; color:#5d7568; background:#fff; border:1px dashed #c6d7c5; border-radius:16px; }
+    .empty strong { display:block; color:#18342e; margin-bottom:6px; }
+    .note { margin-top:23px; border-top:1px solid #dce5d9; padding-top:18px; padding-bottom:100px; font-size:.86rem; color:#667b6d; line-height:1.55; }
+    .note a { color:#1f654a; text-underline-offset:3px; }
+    @media(max-width:860px) { .grid { grid-template-columns:1fr; } .planner { grid-template-columns:1fr; } }
+    @media(max-width:640px) {
+      .shell { padding-left:18px; padding-right:18px; }
+      .topbar { padding-top:16px; padding-bottom:16px; }
+      .brand { font-size:1.06rem; }
+      .city { padding:8px 10px; }
+      .city { display:none; }
+      .intro { padding-top:34px; padding-bottom:35px; align-items:start; flex-direction:column; gap:19px; }
+      .intro p:last-child { margin-top:12px; }
+      .badge { padding:10px 14px; }
+      main { padding-top:25px; }
+      .toolbar { flex-direction:column; align-items:stretch; gap:16px; }
+      .search { flex-basis:auto; }
+      .card { gap:12px; padding:16px; flex-wrap:wrap; }
+      .info { flex-basis:calc(100% - 54px); }
+      .card-actions .route { width:100%; }
+      .card-actions .action { flex:1; }
+      .itinerary.visible { flex-direction:column; align-items:stretch; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell">
+      <div class="topbar"><div class="brand"><span class="mark" aria-hidden="true">E</span><span>EndGıdaSaha</span></div><div class="top-actions"><span class="city">Gaziantep</span><button class="install-button" type="button" id="install-app">Telefona ekle</button></div></div>
+      <div class="intro"><div><p class="eyebrow">Saha rehberi</p><h1>Yakındaki mağazayı bul, rotanı oluştur.</h1><p>Konumundan veya seçtiğin mağazadan başla; duraklarını Google Haritalar’da aç.</p></div><div class="badge"><strong id="total">0</strong><span>listelenen şube</span></div></div>
+    </div>
+  </header>
+  <main class="shell">
+    <p class="install-help" id="install-help" role="status" aria-live="polite" hidden></p>
+    <section class="planner" aria-labelledby="planner-title"><div><h2 id="planner-title">Nereden başlayacaksın?</h2><p>Konumunu aç veya aşağıdan bir mağazayı başlangıç seç. Yakınlık sırası yaklaşık kuş uçuşu mesafeye göredir.</p><p class="origin-status" id="origin-status" role="status" aria-live="polite">Başlangıç noktası seçilmedi.</p></div><div class="planner-actions"><button type="button" class="action primary" id="use-location">Konumumu kullan</button><button type="button" class="action" id="nearby" disabled>Yakınımdakiler</button><button type="button" class="action" id="show-all" hidden>Tüm şubeler</button></div></section>
+    <section aria-labelledby="stores-title">
+      <div class="toolbar"><div><h2 id="stores-title">Mağazalar</h2><p id="result-count" role="status" aria-live="polite"></p></div><label class="search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search" type="search" autocomplete="off" placeholder="Marka, şube veya adres ara" aria-label="Marka, şube veya adres ara"></label></div>
+      <p class="hint" id="nearby-hint" hidden>Yakınlık karşılaştırması şu an koordinatı kontrol edilmiş 4 şubeyle sınırlı. Diğer 88 şubeye “Tüm şubeler” görünümünden ulaşabilirsin. Mesafeler yol süresi değildir.</p>
+      <div class="filters" id="filters" aria-label="Market markaları"></div>
+      <div class="grid" id="store-list"></div>
+      <div class="itinerary" id="itinerary" aria-live="polite"><div><strong id="stops-title"></strong><p id="stops-detail"></p></div><button type="button" class="action" id="open-itinerary">Rotayı Google Haritalar’da aç</button></div>
+      <p class="note">Adresler <a href="https://www.olicenter.com/" target="_blank" rel="noopener noreferrer">Oli Center</a>, <a href="https://gapgross.com/subeler/gaziantep-27.html" target="_blank" rel="noopener noreferrer">Gap Gross</a>, <a href="https://cergibozanlar.com.tr/sayfa/subeler" target="_blank" rel="noopener noreferrer">Cergibozanlar</a> ve <a href="https://www.sembolcenter.com.tr/magaza/" target="_blank" rel="noopener noreferrer">Sembol Center</a> şube sayfaları, Google Haritalar ve diğer açık mağaza listelerinden derlenmiştir. Harita kaydı eşleşen şubelere doğrudan, diğerlerine ad ve açık adresle yol tarifi açılır. Liste eksiksiz veya anlık güncel olmayabilir; yola çıkmadan önce seçilen noktayı kontrol edin.</p>
+    </section>
+  </main>
+  <script>
+    let installPrompt = null;
+    window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); installPrompt = event; });
+    window.addEventListener('appinstalled', () => { installPrompt = null; document.querySelector('#install-app').hidden = true; });
+    if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) document.querySelector('#install-app').hidden = true;
+    document.querySelector('#install-app').addEventListener('click', async () => {
+      if (installPrompt) {
+        const prompt = installPrompt;
+        installPrompt = null;
+        await prompt.prompt();
+        return;
+      }
+      const message = /iPad|iPhone|iPod/.test(navigator.userAgent)
+        ? 'iPhone: Bu sayfayı Safari’de aç, Paylaş simgesine dokun ve “Ana Ekrana Ekle” seçeneğini kullan.'
+        : 'Android: Bu sayfayı Chrome’da aç, sağ üstteki üç nokta menüsünden “Uygulamayı yükle” veya “Ana ekrana ekle” seçeneğini kullan.';
+      const help = document.querySelector('#install-help');
+      help.textContent = message;
+      help.hidden = false;
+      help.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    const stores = [
+      ['Oli Center', 'Değirmiçem', 'Gazi Muhtar Paşa Bulvarı No:15'],
+      ['Oli Center', 'Binevler', 'Üniversite Bulvarı No:154'],
+      ['Oli Center', 'Güvenevler', 'Güvenevler Mahallesi 38 Nolu Cadde, Uzayçatılı Pazar Yeri Altı'],
+      ['Oli Center', 'Emek', 'Emek Mahallesi Milli Egemenlik Bulvarı No:18'],
+      ['Oli Center', 'Cebesoy', 'Ali Fuat Cebesoy Caddesi No:44'],
+      ['Oli Center', 'Karataş', 'Güneykent Mahallesi 400 Nolu Cadde, Uğur Center İş Merkezi Altı'],
+      ['Oli Center', 'İbrahimli', 'Batıkent Mahallesi 13 Nolu Cadde, Begonya Sitesi Altı'],
+      ['Oli Center', 'Üniversite', 'Güneykent Mahallesi 216 Nolu Cadde No:22'],
+      ['Oli Center', 'Duisburg', 'Güvenevler Mahallesi Duisburg Bulvarı, Yağmur Sitesi Altı'],
+      ['Oli Center', 'Toki', 'Karataş Mahallesi 2. Bölge 385 Nolu Cadde, Divan İş Merkezi'],
+      ['Oli Center', 'Milli Egemenlik', 'Milli Egemenlik Bulvarı, Gazi Mahallesi Öcal Apartmanı Altı No:55'],
+      ['Oli Center', 'Batıkent', 'Batıkent Mahallesi Hasan Celal Güzel Caddesi No:2'],
+      ['Oli Center', 'Beşyüzevler', 'Güneykent Mahallesi 102236 Nolu Sokak No:7'],
+      ['Oli Center', 'Sarıgüllük', 'Sarıgüllük Mahallesi Fevzi Çakmak Bulvarı No:27'],
+      ['Oli Center', '23 Nisan', '23 Nisan Mahallesi Yavuz Sultan Selim Caddesi No:182'],
+      ['Oli Center', 'Aksu', 'Abdulkadir Aksu Bulvarı, Sebzeci Plaza Altı No:64/21-22'],
+      ['Oli Center', 'Başkarakol', 'Kavaklık Mahallesi Ordu Caddesi Şehit Kaan Şen Sokak No:1'],
+      ['Oli Center', 'Perilikaya', 'Barak Mahallesi 177 Nolu Cadde No:29/A'],
+      ['Gap Gross', 'Beylerbeyi', 'Alpaslan Mahallesi 151055 Nolu Cadde No:180, Şehitkamil'],
+      ['Gap Gross', 'Gazikent', 'Atakent Mahallesi 02016 Nolu Cadde No:32 A/P D Blok, Şehitkamil'],
+      ['Gap Gross', 'Karataş', 'Karataş Mahallesi 400 Nolu Cadde No:19, Şahinbey'],
+      ['Gap Gross', 'Akkent', 'Akkent Mahallesi 400 Nolu Cadde Değişim 2 Sitesi Altı No:58-61, Şahinbey'],
+      ['Gap Gross', 'Bülbülzade', 'Bülbülzade Mahallesi 136093 Nolu Cadde No:1, Şahinbey'],
+      ['Gap Gross', 'Karacaahmet', 'Karacaahmet Mahallesi M. Saip Konukoğlu Bulvarı No:62/A-E, Şehitkamil'],
+      ['Gap Gross', 'Binevler', '23 Nisan Mahallesi Hava Pilot Şehit Mehmet Karakuzulu Caddesi No:6, Şahinbey'],
+      ['Gap Gross', 'Tekstilkent', 'Tekstilkent Mahallesi Demokrasi Bulvarı No:150/A, Şahinbey'],
+      ['Gap Gross', 'Körkün', 'Halep Bulvarı No:553/1, Oğuzeli'],
+      ['Gap Gross', 'İpekyol', 'Eyüpbaba Mahallesi Sani Konukoğlu Bulvarı No:55/F, Şehitkamil'],
+      ['Gap Gross', 'Onat Kutlar', 'Onat Kutlar Mahallesi 55020 Nolu Cadde No:61/A, Şehitkamil'],
+      ['Cergibozanlar', 'Karataş 3', 'Karataş Mahallesi 400 Nolu Cadde Zambak Evi Altı No:8, Şahinbey'],
+      ['Cergibozanlar', 'Akkent 2', 'Karataş Mahallesi Şehit Binbaşı Arslan Kulaksız Bulvarı No:44/A, Şahinbey'],
+      ['Cergibozanlar', 'Akyol', 'Akyol Mahallesi Atatürk Bulvarı No:90, Şahinbey'],
+      ['Cergibozanlar', 'Binevler 1', 'Konak Mahallesi Üniversite Bulvarı No:163/A, Şehitkamil'],
+      ['Cergibozanlar', 'Binevler 2', 'Binevler Mahallesi Şehit Emre Bakırcı Caddesi No:9/1A, Şehitkamil'],
+      ['Cergibozanlar', 'Deniz', 'Yeditepe Mahallesi 85047 Nolu Sokak No:5, Şahinbey'],
+      ['Cergibozanlar', 'Düztepe', 'Güzelyalı Mahallesi Şanlıder Caddesi No:74, Şahinbey'],
+      ['Cergibozanlar', 'Fatih', 'Fatih Mahallesi Ali Nadir Bülbül Sokak No:124, Şehitkamil'],
+      ['Cergibozanlar', 'Gazikent', 'Burak Mahallesi 120 Nolu Cadde No:94/B, Şehitkamil'],
+      ['Cergibozanlar', 'Güneş', 'Bülbülzade Mahallesi 10 Nolu Cadde Çetinler Apartmanı A Blok No:4, Şahinbey'],
+      ['Cergibozanlar', 'Mavikent', 'Mavikent Mahallesi 1330 Nolu Sokak No:18, Şahinbey'],
+      ['Cergibozanlar', 'Karataş 1', 'Karataş Mahallesi 410 Nolu Cadde No:10, Şahinbey'],
+      ['Cergibozanlar', 'Karataş 2', 'Şahintepe Mahallesi 430 Nolu Cadde No:20, Şahinbey'],
+      ['Cergibozanlar', 'Karataş 4', 'Şahintepe Mahallesi 428 Nolu Cadde Park Vista AÇ Apartmanı Altı No:6A-6D, Şahinbey'],
+      ['Cergibozanlar', 'Nizip 1', 'Atatürk Bulvarı E-90 Karayolu Üzeri No:464, Nizip'],
+      ['Cergibozanlar', 'Nizip 2', 'Fevkani Mahallesi Eski Antep Yolu Üzeri, Nizip'],
+      ['Cergibozanlar', 'Nizip 3', 'Eyüp Sultan Mahallesi Tebriz Sokak No:11, Nizip'],
+      ['Cergibozanlar', 'Osmangazi', 'Osmangazi Mahallesi Muhsin Yazıcıoğlu Caddesi No:25/A, Şehitkamil'],
+      ['Cergibozanlar', 'Perilikaya', 'Üçoklar Mahallesi 46 Nolu Cadde No:2, Şahinbey'],
+      ['Cergibozanlar', 'Sarıgüllük', 'Gazi Mahallesi 22084 Nolu Sokak Göksu Apartmanı Altı No:13, Şehitkamil'],
+      ['Cergibozanlar', 'Üniversite', 'Yeditepe Mahallesi Adnan Menderes Bulvarı 230 Sokak Çınar Apartmanı Altı No:3/A, Şahinbey'],
+      ['Cergibozanlar', 'Yukarıbayır', 'Onur Mahallesi 35 Nolu Sokak No:40, Şahinbey'],
+      ['Cergibozanlar', 'Beşyüzevler', 'Güneykent Mahallesi 102245 Nolu Cadde No:19/A, Şahinbey'],
+      ['Cergibozanlar', 'Güvenevler', 'Güvenevler Mahallesi 102423 Nolu Sokak No:67, Şehitkamil'],
+      ['Cergibozanlar', 'Mücahitler', 'Mücahitler Mahallesi Mareşal Fevzi Çakmak Bulvarı No:118/D, Şehitkamil'],
+      ['Cergibozanlar', 'Ertuğrulgazi', 'Ertuğrul Gazi Mahallesi Yeşilvadi Bulvarı No:2A B13 Arza Apartmanı, Şehitkamil'],
+      ['Cergibozanlar', 'Karacaahmet', 'Karacaahmet Mahallesi M. Saip Konukoğlu Bulvarı No:30/A-30/B, Şehitkamil'],
+      ['Sembol Center', 'Kolejtepe', 'Kolejtepe Mahallesi Hoşgör Caddesi No:6, Şahinbey'],
+      ['Sembol Center', 'Beşyüzevler', 'Güneykent Mahallesi 12230 Nolu Sokak Sağlık Ocağı Karşısı No:1, Şahinbey'],
+      ['Sembol Center', 'Emek', 'Emek Mahallesi Milli Egemenlik Bulvarı No:46, Şehitkamil'],
+      ['Sembol Center', 'İbrahimli', 'Güvenevler Mahallesi Mustafa Taşar Caddesi Mimar Şerafettin Kavcı Apartmanı No:1, Şehitkamil'],
+      ['Sembol Center', 'Seyrantepe', 'Seyrantepe Mahallesi Nihat Özdemir Caddesi Şehitkamil Sosyal Tesisleri Altı No:1, Şehitkamil'],
+      ['Sembol Center', 'Atatürk', 'Atatürk Mahallesi 80 Nolu Cadde Kocatepe Apartmanı No:36, Şehitkamil'],
+      ['Sembol Center', 'Karataş', 'Şahintepe Mahallesi 133394 Nolu Cadde No:4/E, Şahinbey'],
+      ['Sembol Center', 'Akkent', 'Akkent Mahallesi 134007 Nolu Sokak Oska Yağmur Sitesi C Blok No:6C/I, Şahinbey'],
+      ['Sembol Center', 'Güneykent', 'Güneykent Mahallesi 102212 Nolu Cadde No:4, Şahinbey'],
+      ['Sembol Center', 'Yeditepe', 'Yeditepe Mahallesi 85073 Nolu Cadde No:74, Şahinbey'],
+      ['Sembol Center', 'Karacaahmet', 'Karacaahmet Mahallesi M. Sait Konukoğlu Bulvarı 38008 Nolu Sokak No:35, Şehitkamil'],
+      ['Sembol Center', 'Fıstıklık', 'Fıstıklık Mahallesi 152060 Nolu Sokak No:27/E, Şehitkamil'],
+      ['Sembol Center', 'Fevzi Çakmak', 'Değirmiçem Mahallesi Mareşal Fevzi Çakmak Bulvarı No:82, Şehitkamil'],
+      ['Sembol Center', 'İbn-i Sina', 'İbn-i Sina Mahallesi 400 Nolu Cadde Günsev 5 Flora Evler Sitesi A Blok No:75AA, Şahinbey'],
+      ['CarrefourSA', 'Gazi Muhtar Paşa', 'Gazi Muhtar Paşa Bulvarı No:69/B, Şehitkamil'],
+      ['CarrefourSA', 'Ömer Asım Aksoy', 'Ömer Asım Aksoy Caddesi No:18/A, Şehitkamil'],
+      ['CarrefourSA', '133381 Nolu Sokak', '133381 Nolu Sokak No:5, Şahinbey'],
+      ['CarrefourSA', 'Batıkent', 'Batıkent Mahallesi Kürşat Tüzmen Bulvarı Botanik Sitesi No:4/E B Blok, Şehitkamil'],
+      ['CarrefourSA', 'Duisburg', 'Duisburg Bulvarı No:68/A, Şehitkamil'],
+      ['CarrefourSA', 'Adnan Menderes', 'Adnan Menderes Bulvarı No:21/A, Şahinbey'],
+      ['CarrefourSA', 'Ahmet Şireci', 'Ahmet Şireci Bulvarı No:8, Şehitkamil'],
+      ['CarrefourSA', 'Gaziantep Şehir Hastanesi', 'İbn-i Sina Mahallesi 190011 Nolu Cadde No:2, Şahinbey'],
+      ['CarrefourSA', 'İbrahimli Yeşilvadi', 'İbrahimli Mahallesi 35005 Nolu Cadde No:10/C, Şehitkamil'],
+      ['Winmar', 'Karataş 1. Bölge', 'Karataş Mahallesi 400 Nolu Cadde, Şahinbey'],
+      ['Winmar', 'Güneykent', 'Güneykent Mahallesi 216 Nolu Cadde No:32, Şahinbey'],
+      ['Winmar', 'Batıkent', 'Batıkent Mahallesi 09133 Nolu Sokak No:1, Şehitkamil'],
+      ['Winmar', 'Ertuğrulgazi', 'Ertuğrulgazi Mahallesi 189026 Nolu Cadde No:18AB, Şahinbey'],
+      ['Winmar', 'İbrahimli', 'İbrahimli Mahallesi 68180 Nolu Cadde No:12, Şehitkamil'],
+      ['Winmar', 'Şahintepe', 'Şahintepe Mahallesi 133380 Nolu Sokak No:1B, Şahinbey'],
+      ['Winmar', 'Yeşilvadi', 'Ertuğrulgazi Mahallesi 189065 Nolu Cadde, Şahinbey'],
+      ['Damla Market', '75. Yıl', '75. Yıl Mahallesi 10 Nolu Cadde No:52, Şahinbey'],
+      ['Damla Market', 'Karataş', 'Karataş Mahallesi 418 Nolu Cadde Rüya Plaza Altı No:33, Şahinbey'],
+      ['Damla Market', 'Yeditepe', 'Yeditepe Mahallesi Adnan Menderes Bulvarı No:11, Şahinbey'],
+      ['Damla Market', 'Konak', 'Konak Mahallesi Yavuz Sultan Selim Caddesi No:50, Şahinbey'],
+      ['Damla Market', 'Güneykent', 'Güneykent Mahallesi 102234 Nolu Cadde No:57, Şahinbey'],
+      ['Damla Market', '60. Yıl', '60. Yıl Mahallesi Yavuz Sultan Selim Caddesi No:69, Şahinbey']
+    ];
+    // Google Haritalar'da adı ve şubesiyle eşleşen işletme kayıtları.
+    const placeIds = {
+      'Oli Center|Değirmiçem':'ChIJZybQbEThMRURXN0wIJxJ59c',
+      'Oli Center|Binevler':'ChIJr61PRVTgMRUR1EJn9Kne0EM',
+      'Oli Center|Cebesoy':'ChIJG0HQXXPgMRURCdeYwbpSIUU',
+      'Oli Center|Perilikaya':'ChIJE-6zvWrnMRURwguNbAjp7Dc',
+      'Oli Center|Aksu':'ChIJOU1VGczhMRURa3Yse-8EUXA',
+      'Oli Center|23 Nisan':'ChIJHyPItVzgMRURCuqlmaEtTwo',
+      'Oli Center|Başkarakol':'ChIJawxHzzfhMRURs4P-YhvA0_0',
+      'Gap Gross|Beylerbeyi':'ChIJET6P66PkMRURbmlmS16aAlI',
+      'Gap Gross|Gazikent':'ChIJS8SVj87lMRURa501VDxY4lo',
+      'Gap Gross|Karataş':'ChIJ2-KdEILgMRUReUfqlbnraxk',
+      'Gap Gross|Bülbülzade':'ChIJ_deuvrnhMRURn-eEGHkEN6k',
+      'Gap Gross|Binevler':'ChIJT6Oo65ThMRURTi0rege5cu0',
+      'Gap Gross|İpekyol':'ChIJKXnAhDbhMRURgyo9srR9ay8',
+      'Gap Gross|Onat Kutlar':'ChIJT3ncGgvjMRURlLFmwei2VMk',
+      'Cergibozanlar|Akyol':'ChIJsVDUBkjhMRURbCGxmk6lgYQ',
+      'Cergibozanlar|Yukarıbayır':'ChIJ_____04vLhURjEue8cDQmx4',
+      'Cergibozanlar|Düztepe':'ChIJG-1ZBdDmMRURW6AVxU4yl-s',
+      'Cergibozanlar|Perilikaya':'ChIJU3Zm7fHjMRURpHk_kJKa2Yw',
+      'Cergibozanlar|Mücahitler':'ChIJAYd0vcnhMRURkuEtvIS7D2I',
+      'Cergibozanlar|Sarıgüllük':'ChIJ7SbyDhLhMRURFHY5WGjL_9o',
+      'Cergibozanlar|Fatih':'ChIJG44E4kXhMRURFXt4DqiS2is',
+      'Sembol Center|Kolejtepe':'ChIJw7OSgzvhMRUReEFmtoClZ_w',
+      'Sembol Center|Emek':'ChIJ0zktlm7hMRUR1DwfeMaZrGU',
+      'Sembol Center|Fevzi Çakmak':'ChIJ94PEAKThMRURuaZn_PkeXIc',
+      'Sembol Center|Seyrantepe':'ChIJf_6-VTLkMRUR4FaW_LtTv2s',
+      'Sembol Center|İbn-i Sina':'ChIJJZIERQ3hMRURdKV5e__L29U',
+      'CarrefourSA|Gazi Muhtar Paşa':'ChIJCaoDQNKTthQRkNOP_8Y0yBI',
+      'CarrefourSA|Ömer Asım Aksoy':'ChIJeQrcHj23FEARn43pLXV-YBo',
+      'CarrefourSA|133381 Nolu Sokak':'ChIJOR3PzBjhMRURLaVAZoRRtl0',
+      'CarrefourSA|Batıkent':'ChIJd7OU7EyvyhQRElPzS1QkmFA',
+      'CarrefourSA|Duisburg':'ChIJ1RXeA5vhMRURDVr4CfozwJo',
+      'CarrefourSA|Adnan Menderes':'ChIJwynmKz1_yBQRVVKQq_bKU78',
+      'CarrefourSA|Ahmet Şireci':'ChIJnZaCIQXhMRURCfxH2VPfjR4',
+      'CarrefourSA|Gaziantep Şehir Hastanesi':'ChIJJ-9sdpvnMRURTIeGwAXmoQE',
+      'CarrefourSA|İbrahimli Yeşilvadi':'ChIJSfgA2eXhMRURLOWj1VuwmZI',
+      'Winmar|Karataş 1. Bölge':'ChIJH1ZOI53gMRURcgW8d-EUq94',
+      'Winmar|Güneykent':'ChIJf0vbKXLgMRURpi4aQ0J7jrU'
+    };
+    // Koordinatı şube kaydıyla eşleştirilmiş noktalar; diğerleri yakınlık sırasına girmez.
+    const coordinates = {
+      'Oli Center|Değirmiçem': [37.0673861, 37.3685222],
+      'Oli Center|Binevler': [37.0533149, 37.3365336],
+      'Sembol Center|Kolejtepe': [37.05756, 37.36741],
+      'Sembol Center|Seyrantepe': [37.07323, 37.42253]
+    };
+    const list = document.querySelector('#store-list');
+    const count = document.querySelector('#result-count');
+    const search = document.querySelector('#search');
+    const filters = document.querySelector('#filters');
+    const originStatus = document.querySelector('#origin-status');
+    const nearbyButton = document.querySelector('#nearby');
+    const showAllButton = document.querySelector('#show-all');
+    const nearbyHint = document.querySelector('#nearby-hint');
+    const itinerary = document.querySelector('#itinerary');
+    let activeBrand = 'Tümü';
+    let origin = null;
+    let nearbyMode = false;
+    const stops = [];
+    document.querySelector('#total').textContent = stores.length;
+    const clean = value => value.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+    const key = store => store[0] + '|' + store[1];
+    const display = store => store[0] + ' ' + store[1];
+    const addressOf = store => display(store) + ', ' + store[2] + ', Gaziantep, Türkiye';
+    function distance(from, to) {
+      const rad = Math.PI / 180;
+      const a = Math.sin((to[0] - from[0]) * rad / 2) ** 2 + Math.cos(from[0] * rad) * Math.cos(to[0] * rad) * Math.sin((to[1] - from[1]) * rad / 2) ** 2;
+      return 12742 * Math.asin(Math.min(1, Math.sqrt(a)));
+    }
+    function setOrigin(next) {
+      origin = next;
+      originStatus.textContent = next.store ? 'Başlangıç: ' + display(next.store) + (next.point ? '' : ' · Yakınlık için bu şubenin koordinatı henüz yok; durak ekleyip rota açabilirsin.') : 'Başlangıç: şu anki konumun';
+      nearbyButton.disabled = !next.point;
+      if (next.point) nearbyMode = true;
+      else nearbyMode = false;
+      stops.splice(0, stops.length, ...stops.filter(store => !next.store || key(store) !== key(next.store)));
+      updateItinerary();
+      render();
+      document.querySelector('#stores-title').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+    function updateItinerary() {
+      itinerary.classList.toggle('visible', stops.length > 0);
+      document.querySelector('#stops-title').textContent = stops.length + ' durak seçildi (en fazla 4)';
+      document.querySelector('#stops-detail').textContent = stops.map(display).join(' → ') + '. Sıra ekleme sırasıdır; yol süresini Google Haritalar gösterir.';
+    }
+    function routeUrl(store, useOrigin = false) {
+      const url = new URL('https://www.google.com/maps/dir/');
+      url.searchParams.set('api', '1');
+      url.searchParams.set('destination', addressOf(store));
+      if (placeIds[key(store)]) url.searchParams.set('destination_place_id', placeIds[key(store)]);
+      if (useOrigin && origin) {
+        if (origin.store) {
+          url.searchParams.set('origin', addressOf(origin.store));
+          if (placeIds[key(origin.store)]) url.searchParams.set('origin_place_id', placeIds[key(origin.store)]);
+        } else url.searchParams.set('origin', origin.point.join(','));
+      }
+      url.searchParams.set('travelmode', 'driving');
+      url.searchParams.set('dir_action', 'navigate');
+      return url.toString();
+    }
+    document.querySelector('#use-location').addEventListener('click', () => {
+      if (!navigator.geolocation) { originStatus.textContent = 'Konum özelliği bu tarayıcıda kullanılamıyor. Bir mağazayı başlangıç seçebilirsin.'; return; }
+      originStatus.textContent = 'Konum alınıyor…';
+      navigator.geolocation.getCurrentPosition(
+        position => setOrigin({point:[position.coords.latitude, position.coords.longitude]}),
+        () => { originStatus.textContent = 'Konum alınamadı. Tarayıcı iznini kontrol et veya bir mağazayı başlangıç seç.'; },
+        {enableHighAccuracy:true, timeout:12000, maximumAge:60000}
+      );
+    });
+    nearbyButton.addEventListener('click', () => { nearbyMode = true; render(); });
+    showAllButton.addEventListener('click', () => { nearbyMode = false; render(); });
+    document.querySelector('#open-itinerary').addEventListener('click', () => {
+      if (!stops.length) return;
+      const url = new URL(routeUrl(stops[stops.length - 1], true));
+      if (stops.length > 1) {
+        const waypoints = stops.slice(0, -1);
+        url.searchParams.set('waypoints', waypoints.map(addressOf).join('|'));
+        if (waypoints.every(store => placeIds[key(store)])) url.searchParams.set('waypoint_place_ids', waypoints.map(store => placeIds[key(store)]).join('|'));
+      }
+      window.open(url.toString(), '_blank', 'noopener,noreferrer');
+    });
+    for (const brand of ['Tümü', ...new Set(stores.map(item => item[0]))]) {
+      const button = document.createElement('button'); button.type = 'button'; button.className = 'filter'; button.textContent = brand; button.setAttribute('aria-pressed', String(brand === activeBrand));
+      button.addEventListener('click', () => { activeBrand = brand; for (const item of filters.children) item.setAttribute('aria-pressed', String(item.textContent === brand)); render(); });
+      filters.append(button);
+    }
+    function render() {
+      const term = clean(search.value.trim());
+      const matches = stores.filter(([brand, name, address]) => (activeBrand === 'Tümü' || brand === activeBrand) && clean(brand + ' ' + name + ' ' + address).includes(term) && (!nearbyMode || (origin && origin.point && coordinates[brand + '|' + name] && (!origin.store || key(origin.store) !== brand + '|' + name))));
+      if (nearbyMode) matches.sort((a,b) => distance(origin.point,coordinates[key(a)]) - distance(origin.point,coordinates[key(b)]));
+      count.textContent = matches.length + (nearbyMode ? ' yakın şube (yaklaşık uzaklık sırası)' : ' şube gösteriliyor');
+      nearbyHint.hidden = !nearbyMode;
+      showAllButton.hidden = !nearbyMode;
+      list.replaceChildren();
+      if (!matches.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.innerHTML = '<strong>Şube bulunamadı</strong>Aramayı temizle, başka marka seç veya tüm şubeleri göster.';
+        list.append(empty);
+        return;
+      }
+      for (const store of matches) {
+        const [brand, name, address] = store;
+        const card = document.createElement('article'); card.className = 'card';
+        const pin = document.createElement('div'); pin.className = 'pin'; pin.setAttribute('aria-hidden', 'true');
+        pin.innerHTML = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+        const info = document.createElement('div'); info.className = 'info';
+        const label = document.createElement('p'); label.className = 'label'; label.textContent = brand;
+        const title = document.createElement('h3'); title.className = 'name'; title.textContent = name;
+        const location = document.createElement('p'); location.className = 'address'; location.textContent = address + ', Gaziantep';
+        const match = document.createElement('p'); match.className = 'match'; match.textContent = placeIds[brand + '|' + name] ? 'Google Haritalar işletme kaydı' : 'Şube adı ve adresle arama';
+        info.append(label, title, location, match);
+        if (nearbyMode) {
+          const approximation = document.createElement('p'); approximation.className = 'distance';
+          approximation.textContent = 'Kuş uçuşu yaklaşık ' + distance(origin.point, coordinates[key(store)]).toLocaleString('tr-TR', {maximumFractionDigits:1}) + ' km';
+          info.append(approximation);
+        }
+        const route = document.createElement('a'); route.className = 'route'; route.target = '_blank'; route.rel = 'noopener noreferrer'; route.setAttribute('aria-label', brand + ' ' + name + ' şubesine Google Haritalar yol tarifi');
+        route.href = routeUrl(store, Boolean(origin));
+        route.innerHTML = 'Yol tarifi <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+        const actions = document.createElement('div'); actions.className = 'card-actions';
+        const start = document.createElement('button'); start.type = 'button'; start.className = 'action'; start.textContent = 'Buradan başla';
+        start.setAttribute('aria-label', display(store) + ' mağazasını başlangıç yap');
+        start.addEventListener('click', () => setOrigin({store, point:coordinates[key(store)] || null}));
+        const add = document.createElement('button'); add.type = 'button'; add.className = 'action';
+        const selected = stops.some(item => key(item) === key(store));
+        add.textContent = selected ? 'Rotadan çıkar' : 'Rotaya ekle';
+        add.setAttribute('aria-pressed', String(selected));
+        add.disabled = !selected && (stops.length >= 4 || (origin && origin.store && key(origin.store) === key(store)));
+        add.addEventListener('click', () => {
+          const index = stops.findIndex(item => key(item) === key(store));
+          if (index >= 0) stops.splice(index, 1);
+          else if (stops.length < 4) stops.push(store);
+          updateItinerary(); render();
+        });
+        actions.append(route, start, add);
+        card.append(pin, info, actions); list.append(card);
+      }
+    }
+    search.addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>
