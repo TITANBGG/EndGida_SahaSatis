@@ -1,0 +1,15 @@
+{
+  "name": "EndGıdaSaha",
+  "short_name": "GıdaSaha",
+  "description": "Gaziantep mağazalarını bul, durak seç ve Google Haritalar'da yol tarifi aç.",
+  "lang": "tr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f5ef",
+  "theme_color": "#103d34",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}

@@ -1,15 +1,17 @@
 # EndGıdaSaha
 
-Gaziantep marketleri için mobil uyumlu saha rehberi. Mağazayı arayın, başlangıç noktasını seçin, dört durağa kadar ekleyin ve Google Haritalar’da yol tarifini açın.
+Gaziantep saha satış noktaları, ürün kataloğu ve ziyaret planı. Mevcut arayüz `public/app.html` altında korunur; `/` bu sayfaya yönlendirir. `public/extra-locations.js` başlangıç noktalarını içerir.
 
-[Canlı site](https://titanbgg.github.io/EndGida_SahaSatis/)
+Mağaza, ürün, müşteri, teklif/sipariş ve koordinat kayıtları Cloudflare D1 üzerinde `/api/records` ile tutulur. Site erişim politikası kimlerin ortak veriyi görebileceğini belirler. API, platformun ilettiği oturum kimliğini gerektirir. Önceden yalnızca tarayıcıda kaydedilen mağaza ve ürünler ilk başarılı bağlantıda hesaba taşınır.
 
-## Durum
+## Geliştirme
 
-- 92 şube listelenir; 37 şube Google Haritalar işletme kaydına bağlıdır.
-- Yakınlık sıralaması koordinatı kontrol edilmiş 4 şubede kuş uçuşu mesafeye göredir.
-- Seçili durakların sırası ekleme sırasıdır; sürüş süresine göre optimizasyon ve trafik hesabı henüz yoktur.
-- Google Haritalar yol tarifi bağlantıları API anahtarı gerektirmez.
-- PWA olarak ana ekrana eklenebilir; internet bağlantısı gerekir.
+```sh
+npm ci
+npm run db:generate
+npm run build
+```
 
-Gerçek sürüş süresi karşılaştırması için Google Routes API, faturalandırması açık bir Google Cloud projesi ve sunucu tarafında saklanan API anahtarı gerekir. Anahtar bu depoya eklenmemelidir.
+Yeni D1 şeması üretildikten sonra `drizzle/` dosyaları kaynakla birlikte yayınlanır. Yerel önizlemede önce migration dosyasını yerel D1'e uygulamak gerekir.
+
+Gerçek yol süresine göre rota optimizasyonu yapılmaz. Koordinatı olan noktaların kuş uçuşu mesafesi kullanılır; navigasyon Google Haritalar bağlantısıyla açılır.
